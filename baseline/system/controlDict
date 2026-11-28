@@ -1,0 +1,113 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+
+application     overInterDyMFoam;
+
+libs
+(
+    overset
+    fvMotionSolvers
+);
+
+startFrom       startTime;
+startTime       0;
+
+stopAt          endTime;
+endTime         24;
+
+/*--------------------------------*- Time step -*--------------------------------*/
+
+deltaT          0.00017320508075688773;
+
+adjustTimeStep  yes;
+
+maxCo           0.1;
+maxAlphaCo      0.1;
+
+/* Froude-scaled timestep cap. adjustableRunTime may slightly adjust the actual timestep to align output. */
+maxDeltaT       0.00017320508075688773;
+
+/*--------------------------------*- Output -*-----------------------------------*/
+
+writeControl    adjustableRunTime;
+writeInterval   0.074999999999999997;
+
+writeFormat     binary;
+writePrecision  10;
+writeCompression off;
+
+purgeWrite      0;
+
+timeFormat      general;
+timePrecision   14;
+
+runTimeModifiable true;
+
+
+/*--------------------------------*- Functions -*--------------------------------*/
+
+functions
+{
+    waterVolume
+    {
+        type            volFieldValue;
+        libs            (fieldFunctionObjects);
+
+        regionType      all;
+
+        operation       weightedVolIntegrate;
+        weightField     cellMask;
+
+        fields
+        (
+            alpha.water
+        );
+
+        writeFields     false;
+
+        writeControl    timeStep;
+        writeInterval   1;
+
+        log             true;
+    }
+
+
+    extrema
+    {
+        type            fieldMinMax;
+        libs            (fieldFunctionObjects);
+
+        fields
+        (
+            U
+            alpha.water
+            p_rgh
+        );
+
+        writeControl    timeStep;
+        writeInterval   10;
+
+        log             true;
+    }
+
+    plungerForces
+    {
+        type forces;
+        libs (forces);
+        patches (sphere);
+        p p;
+        U U;
+        rho rho;
+        CofR (41.625 16.458333333333332 0);
+        log false;
+        executeControl timeStep;
+        executeInterval 10;
+        writeControl timeStep;
+        writeInterval 10;
+    }
+}

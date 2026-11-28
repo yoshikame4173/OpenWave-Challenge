@@ -1,0 +1,24 @@
+FoamFile {version 2.0;format ascii;class dictionary;object dynamicMeshDict;}
+dynamicFvMesh dynamicOversetFvMesh;
+solver multiSolidBodyMotionSolver;
+multiSolidBodyMotionSolverCoeffs {movingZone1 {
+solidBodyMotionFunction oscillatingLinearMotion;
+oscillatingLinearMotionCoeffs {amplitude (0 0 0);omega 0;
+verticalShift {type coded;name down300up250FiveCycles;code
+#{
+const scalar tau=0.5, down=11.0/6.0, period=59.0/15.0, stop=59.0/3.0;
+if (x<=0 || x>=stop) return vector::zero;
+const scalar t=x-period*label(x/period);
+const bool descending=t<down;
+const scalar V=descending?3.0:2.5;
+const scalar z=descending?t:t-down;
+const scalar L=4/V+tau;
+scalar d;
+if (z<=0) d=0;
+else if (z>=L) d=4;
+else if (z<tau) {const scalar u=z/tau; d=V*tau*(2.5*pow4(u)-3*pow(u,5)+pow(u,6));}
+else if (z<=L-tau) d=V*(z-tau/2);
+else {const scalar u=(L-z)/tau; d=4-V*tau*(2.5*pow4(u)-3*pow(u,5)+pow(u,6));}
+return vector(0,descending?-d:-4+d,0);
+#};}
+}}}

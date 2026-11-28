@@ -1,0 +1,47 @@
+
+{
+  "geometry": {
+    "diameter_m": 20.0,
+    "stroke_m": 4.0,
+    "water_level_m": 9.375
+  },
+  "motion": {
+    "down_speed_mps": 3.0,
+    "up_speed_mps": 2.5,
+    "ramp_s": 0.5,
+    "cycles": 5,
+    "initial_position": "top",
+    "profile": "quintic_smoothstep"
+  },
+  "simulation": {
+    "openfoam_version": "v2406",
+    "solver": "overInterDyMFoam",
+    "end_time_s": 24.0,
+    "deltaT": 0.00017320508075688773,
+    "maxDeltaT": 0.00017320508075688773,
+    "maxCo": 0.1,
+    "maxAlphaCo": 0.1,
+    "write_interval_s": 0.075,
+    "n_cells": 174214,
+    "sigma": 0.072
+  },
+  "analysis": {
+    "gauge_x_m": [
+      60.0,
+      73.333333,
+      86.666667,
+      100.0,
+      113.333333
+    ],
+    "gauge_z_m": 7.5,
+    "alpha_threshold": 0.5,
+    "peak_prominence_m": 0.02666666666666667
+  },
+  "execution": {
+    "mpi_processes": 4,
+    "disk_reserve_gib": 20,
+    "disk_stop_gib": 10,
+    "trial_end_s": 0.55
+  }
+}
+

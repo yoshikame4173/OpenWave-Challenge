@@ -1,0 +1,12 @@
+FoamFile
+{ version 2.0; format ascii; class dictionary; object topoSetDict; }
+actions (
+{ name movingCells; type cellSet; action new; source zoneToCell; zone movingZone1; }
+{ name leftDampingCells; type cellSet; action new; source boxToCell; box (0 0 0) (5.625 50 62.5); }
+{ name rightDampWeakCells; type cellSet; action new; source boxToCell; box (106.25 0 0) (112.5 50 62.5); }
+{ name rightDampMidCells; type cellSet; action new; source boxToCell; box (112.5 0 0) (118.75 50 62.5); }
+{ name rightDampStrongCells; type cellSet; action new; source boxToCell; box (118.75 0 0) (125 50 62.5); }
+{ name sideDampWeakCells; type cellSet; action new; source boxToCell; box (0 0 43.75) (125 50 50); }
+{ name sideDampMidCells; type cellSet; action new; source boxToCell; box (0 0 50) (125 50 56.25); }
+{ name sideDampStrongCells; type cellSet; action new; source boxToCell; box (0 0 56.25) (125 50 62.5); }
+);

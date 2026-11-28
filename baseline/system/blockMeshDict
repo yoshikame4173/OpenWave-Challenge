@@ -1,0 +1,81 @@
+FoamFile
+{ version 2.0; format ascii; class dictionary; object blockMeshDict; }
+scale           1.3333333333333333;
+vertices
+(
+(0 0 0)
+(37.5 0 0)
+(75 7.5 0)
+(79.6875 7.5 0)
+(93.75 7.5 0)
+(0 9.375 0)
+(37.5 9.375 0)
+(75 9.375 0)
+(79.6875 9.375 0)
+(93.75 9.375 0)
+(0 37.5 0)
+(37.5 37.5 0)
+(75 37.5 0)
+(79.6875 37.5 0)
+(93.75 37.5 0)
+(0 0 23.4375)
+(37.5 0 23.4375)
+(75 7.5 23.4375)
+(79.6875 7.5 23.4375)
+(93.75 7.5 23.4375)
+(0 9.375 23.4375)
+(37.5 9.375 23.4375)
+(75 9.375 23.4375)
+(79.6875 9.375 23.4375)
+(93.75 9.375 23.4375)
+(0 37.5 23.4375)
+(37.5 37.5 23.4375)
+(75 37.5 23.4375)
+(79.6875 37.5 23.4375)
+(93.75 37.5 23.4375)
+(0 0 46.875)
+(37.5 0 46.875)
+(75 7.5 46.875)
+(79.6875 7.5 46.875)
+(93.75 7.5 46.875)
+(0 9.375 46.875)
+(37.5 9.375 46.875)
+(75 9.375 46.875)
+(79.6875 9.375 46.875)
+(93.75 9.375 46.875)
+(0 37.5 46.875)
+(37.5 37.5 46.875)
+(75 37.5 46.875)
+(79.6875 37.5 46.875)
+(93.75 37.5 46.875)
+);
+blocks
+(
+hex (0 1 6 5 15 16 21 20) backgroundZone (32 20 25) simpleGrading (1 1 1)
+hex (1 2 7 6 16 17 22 21) backgroundZone (32 20 25) simpleGrading (1 1 1)
+hex (2 3 8 7 17 18 23 22) backgroundZone (4 20 25) simpleGrading (1 1 1)
+hex (3 4 9 8 18 19 24 23) backgroundZone (12 20 25) simpleGrading (1 1 1)
+hex (5 6 11 10 20 21 26 25) backgroundZone (32 15 25) simpleGrading (1 1 1)
+hex (6 7 12 11 21 22 27 26) backgroundZone (32 15 25) simpleGrading (1 1 1)
+hex (7 8 13 12 22 23 28 27) backgroundZone (4 15 25) simpleGrading (1 1 1)
+hex (8 9 14 13 23 24 29 28) backgroundZone (12 15 25) simpleGrading (1 1 1)
+hex (15 16 21 20 30 31 36 35) backgroundZone (32 20 15) simpleGrading (1 1 1)
+hex (16 17 22 21 31 32 37 36) backgroundZone (32 20 15) simpleGrading (1 1 1)
+hex (17 18 23 22 32 33 38 37) backgroundZone (4 20 15) simpleGrading (1 1 1)
+hex (18 19 24 23 33 34 39 38) backgroundZone (12 20 15) simpleGrading (1 1 1)
+hex (20 21 26 25 35 36 41 40) backgroundZone (32 15 15) simpleGrading (1 1 1)
+hex (21 22 27 26 36 37 42 41) backgroundZone (32 15 15) simpleGrading (1 1 1)
+hex (22 23 28 27 37 38 43 42) backgroundZone (4 15 15) simpleGrading (1 1 1)
+hex (23 24 29 28 38 39 44 43) backgroundZone (12 15 15) simpleGrading (1 1 1)
+);
+edges ();
+boundary
+(
+overset1 { type overset; faces (  ); }
+left { type wall; faces ( (0 15 20 5) (5 20 25 10) (15 30 35 20) (20 35 40 25) ); }
+right { type wall; faces ( (4 9 24 19) (9 14 29 24) (19 24 39 34) (24 29 44 39) ); }
+bottom { type wall; faces ( (0 1 16 15) (1 2 17 16) (2 3 18 17) (3 4 19 18) (15 16 31 30) (16 17 32 31) (17 18 33 32) (18 19 34 33) ); }
+top { type patch; faces ( (10 25 26 11) (11 26 27 12) (12 27 28 13) (13 28 29 14) (25 40 41 26) (26 41 42 27) (27 42 43 28) (28 43 44 29) ); }
+symmetry { type symmetryPlane; faces ( (0 5 6 1) (1 6 7 2) (2 7 8 3) (3 8 9 4) (5 10 11 6) (6 11 12 7) (7 12 13 8) (8 13 14 9) ); }
+side { type wall; faces ( (30 31 36 35) (31 32 37 36) (32 33 38 37) (33 34 39 38) (35 36 41 40) (36 37 42 41) (37 38 43 42) (38 39 44 43) ); }
+);

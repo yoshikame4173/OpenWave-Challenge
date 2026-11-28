@@ -1,0 +1,9 @@
+FoamFile
+{ version 2.0; format ascii; class dictionary; object fvOptions; }
+leftDamping { type velocityDampingConstraint; active true; selectionMode cellSet; cellSet leftDampingCells; UMax 0; C 1; }
+rightDampWeak { type velocityDampingConstraint; active true; selectionMode cellSet; cellSet rightDampWeakCells; UMax 0; C 0.1; }
+rightDampMid { type velocityDampingConstraint; active true; selectionMode cellSet; cellSet rightDampMidCells; UMax 0; C 0.35; }
+rightDampStrong { type velocityDampingConstraint; active true; selectionMode cellSet; cellSet rightDampStrongCells; UMax 0; C 1; }
+sideDampWeak { type velocityDampingConstraint; active true; selectionMode cellSet; cellSet sideDampWeakCells; UMax 0; C 0.1; }
+sideDampMid { type velocityDampingConstraint; active true; selectionMode cellSet; cellSet sideDampMidCells; UMax 0; C 0.35; }
+sideDampStrong { type velocityDampingConstraint; active true; selectionMode cellSet; cellSet sideDampStrongCells; UMax 0; C 1; }
